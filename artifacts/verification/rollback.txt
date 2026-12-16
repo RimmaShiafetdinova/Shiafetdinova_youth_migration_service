@@ -1,0 +1,7 @@
+post_release_check: candidate-v5 macro-F1 на поздних метках 0.8174 (при выпуске 0.867); доля городов-вузов 0.67
+  решение: ROLLBACK
+  причина: предыдущая версия candidate-v2 лучше на 0.0461 > 0.02
+rollback: алиас champion -> youth-migration-classifier v1
+rollback: current=candidate-v2. Перезапустите сервис и выполните smoke-test.
+post_release_check: candidate-v2 macro-F1 на поздних метках 0.8635 (при выпуске 0.858); доля городов-вузов 0.67
+  решение: KEEP

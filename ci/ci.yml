@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+env:
+  MLFLOW_DISABLE_TELEMETRY: "true"
+  MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Unit and API tests
+        run: pytest -q
+      - name: Quality gate blocks the baseline (expected failure)
+        run: |
+          if python -m pipeline.run_all --model-config configs/models/baseline.yaml; then
+            echo "baseline must be blocked by the quality gate"; exit 1
+          fi
+          python -c "import json; assert json.load(open('artifacts/models/baseline-v1/gate_result.json'))['passed'] is False"
+      - name: Quality gate passes the candidate and publishes it
+        run: python -m pipeline.run_all --model-config configs/models/candidate_lr.yaml
+      - name: Upload gate results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-results
+          path: |
+            artifacts/models/*/gate_result.json
+            artifacts/models/*/metrics.json
+      - name: Keep release for the docker job
+        uses: actions/upload-artifact@v4
+        with:
+          name: releases
+          path: releases/
+
+  docker-smoke:
+    needs: test-and-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: releases
+          path: releases/
+      - name: Build image
+        run: docker build --build-arg GIT_COMMIT=${{ github.sha }} -t youth-migration:${{ github.sha }} .
+      - name: Run container
+        run: docker run -d --name svc -p 8000:8000 youth-migration:${{ github.sha }}
+      - name: Smoke test
+        run: python3 scripts/smoke_test.py --url http://127.0.0.1:8000 --expect-version candidate-v2 --wait 60
+      - name: Container logs
+        if: always()
+        run: docker logs svc

@@ -1,0 +1,6 @@
+[ok] GET /health -> 200
+[ok] GET /version -> 200
+[ok] model_version == candidate-v2
+[ok] POST /predict -> 200 с request_id и версией
+[ok] POST /predict с баллом 300 -> 422
+model_version=candidate-v2 prediction=outflow

@@ -1,7 +1,7 @@
 # Паспорт проекта
 
 Идентификаторы MLflow ниже относятся к демонстрационному прогону автора (`artifacts/mlflow_report.md`).
-После `bash scripts/demo_release_story.sh` у проверяющего появятся новые run ID с теми же метриками и тем же `data_version`.
+После запуска в чистом клоне `bash scripts/demo_release_story.sh` у проверяющего появятся новые run ID с теми же метриками и тем же `data_version`.
 
 ## 1. Задача
 
@@ -64,7 +64,7 @@
 | API | `POST /predict`, `GET /health`, `GET /version` (`app/main.py`) |
 | Docker | `Dockerfile`, тег `youth-migration:candidate-v2`, commit в label `org.opencontainers.image.revision` |
 | Тесты | 22 теста (`tests/`): health и version, успешный прогноз, ошибки ввода (диапазон, NaN, текст, пропуск, лишнее поле, пустое тело, размер), журнал без содержимого, 503 без модели, правила gate, целостность eval |
-| CI | `.github/workflows/ci.yml`: pytest → baseline должен быть заблокирован → candidate-v2 выпускается → сборка образа → smoke-test контейнера |
+| CI | [Конфигурация](ci/ci.yml) для установки в `.github/workflows/ci.yml`: pytest → baseline должен быть заблокирован → candidate-v2 выпускается → сборка образа → smoke-test контейнера |
 | Smoke-test | `scripts/smoke_test.py`: health, version (с проверкой ожидаемой версии), валидный прогноз, отказ 422 |
 
 ## 7. Эксплуатация
@@ -80,5 +80,10 @@
 
 ## 8. Ограничения
 
-Данные синтетические. Связь, а не причинность. Объяснение «слабых направлений» эвристическое. Образ Docker в среде
-автора не собирался — сборку проверяет CI. Подробнее — README, раздел «Известные ограничения».
+Данные синтетические. Связь, а не причинность. Объяснение «слабых направлений» эвристическое.
+
+## 9. Повторная проверка от 16 декабря 2026 года
+
+В исходном отчёте Airflow и MLflow запуск выполнялся вне Git, поэтому в MLflow указан `unknown`. Для проверки воспроизводимости на коммите `bbbbff5` выполнены пять запусков через Bash на Python 3.13.14. [Отчёт MLflow](artifacts/verification/mlflow_report.md) подтверждает те же метрики и решения gate. [Повторный выпуск](artifacts/verification/release.json) имеет собственный хеш файла и run ID `dbb8903077314b4c85a62f6dea6370ca`. После [отката](artifacts/verification/rollback.txt) текущей снова стала candidate-v2.
+
+Прошли 22 теста pytest. В Dockerfile коммита `bef41a9` исправлены права на файлы выпуска. Образ `youth-migration:check-bef41a9` прошёл [пять проверок API](artifacts/verification/docker-smoke.txt) локально.

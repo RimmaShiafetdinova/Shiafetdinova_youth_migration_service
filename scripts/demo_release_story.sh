@@ -10,8 +10,14 @@ export MLFLOW_DISABLE_TELEMETRY=true
 
 step() { echo; echo "=== $*"; }
 
-step "0. Сброс результатов прошлых запусков"
-rm -rf mlflow.db mlruns artifacts/models releases data/processed
+step "0. Проверка чистого окружения"
+cd "$(dirname "$0")/.." || exit 1
+for path in mlflow.db mlruns artifacts/models releases data/processed; do
+    if [[ -e "$path" ]]; then
+        echo "Найдены результаты предыдущих запусков ($path). Запустите демо в чистой копии проекта." >&2
+        exit 1
+    fi
+done
 
 step "1. baseline-v1: ожидаем блокировку gate"
 $PY -m pipeline.run_all --model-config configs/models/baseline.yaml && { echo "ОШИБКА: baseline не должен пройти"; exit 1; }

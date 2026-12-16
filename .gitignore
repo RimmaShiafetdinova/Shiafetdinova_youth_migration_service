@@ -24,3 +24,4 @@ logs/
 airflow_home/
 
 # Небольшие отчеты в artifacts/ (кроме models/) коммитим как подтверждение
+.venv-airflow/
