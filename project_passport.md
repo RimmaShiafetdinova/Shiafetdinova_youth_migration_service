@@ -17,7 +17,7 @@
 
 | Компонент | Версия |
 | --- | --- |
-| Репозиторий, commit / tag | [Репозиторий](https://github.com/RimmaShiafetdinova/Shiafetdinova_youth_migration_service), [v1.0.0](https://github.com/RimmaShiafetdinova/Shiafetdinova_youth_migration_service/tree/v1.0.0) |
+| Репозиторий, commit / tag | [Репозиторий](https://github.com/RimmaShiafetdinova/Shiafetdinova_youth_migration_service), [v1.0.1](https://github.com/RimmaShiafetdinova/Shiafetdinova_youth_migration_service/tree/v1.0.1) |
 | Окружение | Python 3.13.18; scikit-learn 1.9.1, pandas 3.0.5, numpy 2.5.3, mlflow 3.18.1, fastapi 0.168.1, pydantic 2.13.5 (`requirements.txt`); Airflow 3.1.8 в отдельном окружении |
 | Данные | синтетика со структурой Индекса, `ymig.synthetic.generate_cities(n=270, seed=42)`; `data_version = 2ee9dc3ae0a5` (SHA-256 таблицы, `data/processed/manifest.json`); разбиение 189 / 81, стратифицированное, seed 42 |
 | Eval | `eval/eval_cases_v1.jsonl`, 16 случаев, SHA-256 `efe11e06b80c…41c21f7` (`eval/VERSION.md`) |
@@ -64,7 +64,7 @@
 | API | `POST /predict`, `GET /health`, `GET /version` (`app/main.py`) |
 | Docker | `Dockerfile`, тег `youth-migration:candidate-v2`, commit в label `org.opencontainers.image.revision` |
 | Тесты | 22 теста (`tests/`): health и version, успешный прогноз, ошибки ввода (диапазон, NaN, текст, пропуск, лишнее поле, пустое тело, размер), журнал без содержимого, 503 без модели, правила gate, целостность eval |
-| CI | [Конфигурация](ci/ci.yml) для установки в `.github/workflows/ci.yml`: pytest → baseline должен быть заблокирован → candidate-v2 выпускается → сборка образа → smoke-test контейнера |
+| CI | [Конфигурация](.github/workflows/ci.yml) в `.github/workflows/ci.yml`: pytest → baseline должен быть заблокирован → candidate-v2 выпускается → сборка образа → smoke-test контейнера |
 | Smoke-test | `scripts/smoke_test.py`: health, version (с проверкой ожидаемой версии), валидный прогноз, отказ 422 |
 
 ## 7. Эксплуатация
