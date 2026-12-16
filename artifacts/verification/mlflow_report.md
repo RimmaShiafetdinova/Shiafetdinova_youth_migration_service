@@ -1,6 +1,6 @@
 # MLflow: эксперимент и реестр
 
-Tracking URI: `sqlite:////Users/shadownight/Documents/Codex/2026-12-16/https-github-com-rimmashiafetdinova-shiafetdinova-youth/work/verify/mlflow.db`, эксперимент `youth-migration`.
+Tracking URI: `sqlite:///mlflow.db`, эксперимент `youth-migration`.
 
 ## Запуски
 
