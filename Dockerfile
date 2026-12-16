@@ -17,7 +17,7 @@ COPY ymig/ ymig/
 COPY app/ app/
 # Только выпущенные модели; current.json определяет версию по умолчанию,
 # переменная MODEL_VERSION при запуске контейнера закрепляет другую (откат без пересборки).
-COPY releases/ releases/
+COPY --chown=1000:1000 releases/ releases/
 
 ARG GIT_COMMIT=unknown
 LABEL org.opencontainers.image.revision=$GIT_COMMIT
