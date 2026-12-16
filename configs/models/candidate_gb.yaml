@@ -1,0 +1,10 @@
+model_version: candidate-v3
+role: candidate
+description: Градиентный бустинг неглубоких деревьев на тех же признаках — проверка нелинейности.
+model_type: gboost
+feature_set: directions_gap_v2
+seed: 42
+params:
+  n_estimators: 150
+  max_depth: 2
+  learning_rate: 0.1

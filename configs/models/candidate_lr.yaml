@@ -1,0 +1,8 @@
+model_version: candidate-v2
+role: candidate
+description: Логистическая регрессия на 12 направлениях и разрыве «образование минус работа».
+model_type: logreg
+feature_set: directions_gap_v2
+seed: 42
+params:
+  C: 1.0

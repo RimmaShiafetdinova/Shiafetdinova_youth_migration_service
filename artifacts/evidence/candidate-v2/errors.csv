@@ -1,0 +1,11 @@
+city,cluster,youth_net_migration,label,predicted
+Город 132,малый город,-4.79,stable,outflow
+Город 236,малый город,-0.59,stable,outflow
+Город 012,малый город,9.82,inflow,stable
+Город 073,малый город,-3.81,stable,outflow
+Город 081,малый город,3.35,stable,inflow
+Город 222,средний город,-6.17,outflow,stable
+Город 119,средний город,-3.98,stable,outflow
+Город 020,малый город,-6.01,outflow,stable
+Город 003,малый город,-3.93,stable,outflow
+Город 078,малый город,-0.57,stable,outflow

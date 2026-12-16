@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "rule": "test_macro_f1 >= 0.75",
+      "value": 0.867,
+      "passed": true
+    },
+    {
+      "rule": "eval_accuracy >= 0.7",
+      "value": 0.9091,
+      "passed": true
+    },
+    {
+      "rule": "eval_invalid_rejected_share == 1.0",
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "rule": "test_macro_f1 >= champion - 0.02 (0.838)",
+      "value": 0.867,
+      "passed": true
+    }
+  ],
+  "model_version": "candidate-v5",
+  "compared_with": "candidate-v2",
+  "metrics_sha256": "2e2b7ec35138b209c5016e1b96d5770349bbcb65a2e40fea363f2257b15842bf",
+  "gate_config_sha256": "08f00b547769d0f78baef78184674c3dcd93b62d11520ae4998169ab39be5111",
+  "mlflow_run_id": "824099d89267483399c7eb03e636cd95"
+}

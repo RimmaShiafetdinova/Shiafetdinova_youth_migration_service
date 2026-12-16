@@ -1,0 +1,23 @@
+{
+  "current": "candidate-v2",
+  "history": [
+    {
+      "version": "candidate-v2",
+      "previous": null,
+      "reason": "publish after passed quality gate",
+      "at": "2026-12-15T10:49:03+00:00"
+    },
+    {
+      "version": "candidate-v5",
+      "previous": "candidate-v2",
+      "reason": "publish after passed quality gate",
+      "at": "2026-12-15T10:51:00+00:00"
+    },
+    {
+      "version": "candidate-v2",
+      "previous": "candidate-v5",
+      "reason": "rollback from candidate-v5",
+      "at": "2026-12-15T10:52:49+00:00"
+    }
+  ]
+}

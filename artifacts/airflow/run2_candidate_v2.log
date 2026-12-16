@@ -1,0 +1,15 @@
+2026-12-15T10:48:41.573680Z [info     ] prepare: данные не изменились (data_version=2ee9dc3ae0a5), файлы не трогаю
+2026-12-15T10:48:41.872157Z [info     ] Task instance state updated    new_state=success rows_affected=1 ti_id=01a27951-91b9-756d-a7c4-ae1ce31d5e04
+2026-12-15T10:48:45.859698Z [info     ] train: candidate-v2 (logreg, directions_gap_v2) run_id=8f335d80a4574d979f2f597cbf88e4dc
+2026-12-15T10:48:46.863268Z [info     ] Task instance state updated    new_state=success rows_affected=1 ti_id=01a27951-91ba-74fb-a9bd-57d39a5523f0
+2026-12-15T10:48:55.319533Z [info     ] evaluate: candidate-v2 test_macro_f1=0.858 eval_accuracy=0.8182 invalid_rejected=1.0
+2026-12-15T10:48:56.631327Z [info     ] Task instance state updated    new_state=success rows_affected=1 ti_id=01a27951-91bb-7e0a-a256-aeabb54cdc08
+2026-12-15T10:48:59.951461Z [info     ] validate: candidate-v2 quality gate PASSED
+2026-12-15T10:48:59.951922Z [info     ]   [ok] test_macro_f1 >= 0.75 -> 0.858
+2026-12-15T10:48:59.952098Z [info     ]   [ok] eval_accuracy >= 0.7 -> 0.8182
+2026-12-15T10:48:59.952164Z [info     ]   [ok] eval_invalid_rejected_share == 1.0 -> 1.0
+2026-12-15T10:48:59.952248Z [info     ]   [ok] no champion yet: regression check skipped -> None
+2026-12-15T10:49:00.778351Z [info     ] Task instance state updated    new_state=success rows_affected=1 ti_id=01a27951-91bc-77d1-94a4-0e5da11d80d2
+2026-12-15T10:49:03.311121Z [info     ] publish: current=candidate-v2 registry=youth-migration-classifier v1 (alias champion)
+2026-12-15T10:49:04.090461Z [info     ] Task instance state updated    new_state=success rows_affected=1 ti_id=01a27951-91bd-71dd-8b2f-665f5ab0b585
+2026-12-15T10:49:04.099776Z [info     ] DagRun Finished: dag_id=youth_migration_pipeline, logical_date=2026-12-15 10:48:38.355718+00:00, run_id=manual__2026-12-15T10:48:38.552467+00:00, run_start_date=2026-12-15 10:48:38.355718+00:00, run_end_date=2026-12-15 1

@@ -1,0 +1,13 @@
+{
+  "test_macro_f1": 0.867,
+  "test_accuracy": 0.8889,
+  "test_f1_outflow": 0.8919,
+  "test_f1_stable": 0.7273,
+  "test_f1_inflow": 0.9818,
+  "eval_accuracy": 0.9091,
+  "eval_borderline_accuracy": 0.8,
+  "eval_invalid_rejected_share": 1.0,
+  "eval_cases": 16,
+  "eval_file": "eval_cases_v1.jsonl",
+  "eval_sha256": "efe11e06b80c8f48be3302b1a8b9cc0faa5c4f8b8574ccf6ee7f9f4d441c21f7"
+}

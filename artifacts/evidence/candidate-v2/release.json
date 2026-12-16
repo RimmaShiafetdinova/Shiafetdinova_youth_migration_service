@@ -1,0 +1,7 @@
+{
+  "model_version": "candidate-v2",
+  "registered_model": "youth-migration-classifier",
+  "registry_version": 1,
+  "mlflow_run_id": "8f335d80a4574d979f2f597cbf88e4dc",
+  "model_sha256": "018168e79888c780ac38faed052484e47584fa03ad89e0c58f2c3243d82af7eb"
+}

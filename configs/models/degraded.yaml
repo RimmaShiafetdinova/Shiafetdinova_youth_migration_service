@@ -1,0 +1,13 @@
+# Сценарий ухудшения качества (fault injection, только для демонстрации).
+# Имитирует сломанную склейку с данными о миграции: у половины городов
+# обучающая метка заменена случайной. Gate должен заблокировать выпуск.
+model_version: degraded-v4
+role: degradation-scenario
+description: Та же модель, что v2, но обучена на данных с испорченной половиной меток.
+model_type: logreg
+feature_set: directions_gap_v2
+seed: 42
+params:
+  C: 1.0
+fault_injection:
+  train_label_noise: 0.5

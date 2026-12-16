@@ -1,0 +1,36 @@
+{
+  "candidate-v2": {
+    "requests": 42,
+    "ok": 37,
+    "client_errors_4xx": 5,
+    "server_errors_5xx": 0,
+    "error_share_5xx": 0.0,
+    "p50_ms": 4.56,
+    "p95_ms": 6.29,
+    "max_ms": 33.41,
+    "mean_input_bytes": 197.8,
+    "class_shares": {
+      "outflow": 0.486,
+      "inflow": 0.351,
+      "stable": 0.162
+    },
+    "alerts": []
+  },
+  "candidate-v5": {
+    "requests": 43,
+    "ok": 38,
+    "client_errors_4xx": 5,
+    "server_errors_5xx": 0,
+    "error_share_5xx": 0.0,
+    "p50_ms": 4.19,
+    "p95_ms": 6.23,
+    "max_ms": 36.09,
+    "mean_input_bytes": 197.9,
+    "class_shares": {
+      "outflow": 0.526,
+      "inflow": 0.368,
+      "stable": 0.105
+    },
+    "alerts": []
+  }
+}

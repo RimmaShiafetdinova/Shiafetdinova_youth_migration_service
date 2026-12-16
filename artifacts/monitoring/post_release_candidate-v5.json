@@ -1,0 +1,24 @@
+{
+  "version": "candidate-v5",
+  "checked_at": "2026-12-15T10:51:54+00:00",
+  "batch_kind": "synthetic-next-year",
+  "batch_rows": 300,
+  "batch_sha256": "2f5a8c84bdfa",
+  "share_edu_above_work_10": 0.67,
+  "macro_f1_at_release": 0.867,
+  "macro_f1_delayed": 0.8174,
+  "drop_vs_release": 0.0496,
+  "macro_f1_vuz_towns": 0.7978,
+  "previous_version": "candidate-v2",
+  "previous_macro_f1_delayed": 0.8635,
+  "decision": "rollback",
+  "rollback_to": "candidate-v2",
+  "reasons": [
+    "предыдущая версия candidate-v2 лучше на 0.0461 > 0.02"
+  ],
+  "rules": {
+    "min_macro_f1": 0.75,
+    "max_drop_vs_release": 0.05,
+    "max_gap_vs_previous": 0.02
+  }
+}

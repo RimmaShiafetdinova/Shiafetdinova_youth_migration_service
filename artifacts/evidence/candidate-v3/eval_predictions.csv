@@ -1,0 +1,17 @@
+id,category,expected,predicted,correct,detail,note
+t01,typical,outflow,outflow,True,,Все направления низкие
+t02,typical,inflow,inflow,True,,Все направления высокие
+t03,typical,stable,stable,True,,Все направления средние
+t04,typical,outflow,outflow,True,,"Слабые работа, доходы и жилье при средней среде"
+t05,typical,inflow,inflow,True,,Сильная экономика
+t06,typical,stable,stable,True,,Хорошая среда при средней экономике
+b01,borderline,stable,stable,True,,"У самой границы оттока, но еще баланс"
+b02,borderline,inflow,stable,False,,Чуть выше порога притока
+b03,borderline,outflow,outflow,True,,"Город-вуз: образование есть, работы нет"
+b04,borderline,inflow,stable,False,,Вуз и работа одновременно
+b05,borderline,stable,outflow,False,,"Красивая среда, слабая экономика"
+i01,invalid,reject,reject,True,Input should be less than or equal to 100,Балл больше 100
+i02,invalid,reject,reject,True,Input should be greater than or equal to 0,Отрицательный балл
+i03,invalid,reject,reject,True,Field required,Нет обязательного направления
+i04,invalid,reject,reject,True,"Input should be a valid number, unable to parse string as a number",Текст вместо числа
+i05,invalid,reject,reject,True,Extra inputs are not permitted,"Лишнее поле, которого нет в схеме"

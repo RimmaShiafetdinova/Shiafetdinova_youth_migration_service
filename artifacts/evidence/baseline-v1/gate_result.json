@@ -1,0 +1,30 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "rule": "test_macro_f1 >= 0.75",
+      "value": 0.6888,
+      "passed": false
+    },
+    {
+      "rule": "eval_accuracy >= 0.7",
+      "value": 0.5455,
+      "passed": false
+    },
+    {
+      "rule": "eval_invalid_rejected_share == 1.0",
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "rule": "no champion yet: regression check skipped",
+      "value": null,
+      "passed": true
+    }
+  ],
+  "model_version": "baseline-v1",
+  "compared_with": null,
+  "metrics_sha256": "1330afca7cdb0214d1fb9c9e415ae087830f8fa0444471a8cfd4e0f7fd9d2f08",
+  "gate_config_sha256": "08f00b547769d0f78baef78184674c3dcd93b62d11520ae4998169ab39be5111",
+  "mlflow_run_id": "e2431c0ceb5a45a5b19c24d2098803f5"
+}

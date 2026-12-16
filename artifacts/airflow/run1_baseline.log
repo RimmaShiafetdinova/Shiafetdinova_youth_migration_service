@@ -1,0 +1,15 @@
+2026-12-15T10:48:06.879037Z [info     ] prepare: data_version=2ee9dc3ae0a5 train=189 test=81 source=synthetic
+2026-12-15T10:48:07.150150Z [info     ] Task instance state updated    new_state=success rows_affected=1 ti_id=01a27951-0a4b-7d0a-b42b-0888c10b6d09
+2026-12-15T10:48:12.759644Z [info     ] train: baseline-v1 (logreg, total_only_v1) run_id=e2431c0ceb5a45a5b19c24d2098803f5
+2026-12-15T10:48:13.978347Z [info     ] Task instance state updated    new_state=success rows_affected=1 ti_id=01a27951-0a4c-7cee-b760-518ec1d324c8
+2026-12-15T10:48:22.614470Z [info     ] evaluate: baseline-v1 test_macro_f1=0.6888 eval_accuracy=0.5455 invalid_rejected=1.0
+2026-12-15T10:48:24.002775Z [info     ] Task instance state updated    new_state=success rows_affected=1 ti_id=01a27951-0a4d-7317-9881-ed1cfb0d816f
+2026-12-15T10:48:27.328468Z [info     ] validate: baseline-v1 quality gate BLOCKED
+2026-12-15T10:48:27.328714Z [info     ]   [FAIL] test_macro_f1 >= 0.75 -> 0.6888
+2026-12-15T10:48:27.328761Z [info     ]   [FAIL] eval_accuracy >= 0.7 -> 0.5455
+2026-12-15T10:48:27.328794Z [info     ]   [ok] eval_invalid_rejected_share == 1.0 -> 1.0
+2026-12-15T10:48:27.328826Z [info     ]   [ok] no champion yet: regression check skipped -> None
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+2026-12-15T10:48:28.118602Z [info     ] Task instance state updated    new_state=failed rows_affected=1 ti_id=01a27951-0a4e-7b56-afdc-ea1445896a34
+2026-12-15T10:48:28.133637Z [info     ] DagRun Finished: dag_id=youth_migration_pipeline, logical_date=2026-12-15 10:48:03.768046+00:00, run_id=manual__2026-12-15T10:48:03.896503+00:00, run_start_date=2026-12-15 10:48:03.768046+00:00, run_end_date=2026-12-15 1

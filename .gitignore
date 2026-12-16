@@ -1,0 +1,26 @@
+# Окружения и секреты
+.venv/
+venv/
+afenv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Данные: реальные выгрузки и промежуточные файлы не коммитим
+data/raw/*
+!data/raw/README.md
+data/processed/
+
+# Результаты запусков: воспроизводятся командами из README
+mlflow.db
+mlruns/
+mlartifacts/
+artifacts/models/
+releases/
+logs/
+airflow_home/
+
+# Небольшие отчеты в artifacts/ (кроме models/) коммитим как подтверждение

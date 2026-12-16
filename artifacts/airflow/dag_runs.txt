@@ -1,0 +1,4 @@
+dag_id                    run_id                                    state    run_after                         logical_date                      start
+youth_migration_pipeline  manual__2026-12-15T10:49:17.509656+00:00  success  2026-12-15T10:49:17.509656+00:00  2026-12-15T10:49:17.326398+00:00  2026-
+youth_migration_pipeline  manual__2026-12-15T10:48:38.552467+00:00  success  2026-12-15T10:48:38.552467+00:00  2026-12-15T10:48:38.355718+00:00  2026-
+youth_migration_pipeline  manual__2026-12-15T10:48:03.896503+00:00  failed   2026-12-15T10:48:03.896503+00:00  2026-12-15T10:48:03.768046+00:00  2026-

@@ -1,0 +1,4 @@
+# Airflow ставится в ОТДЕЛЬНОЕ окружение: у него сотни своих зависимостей.
+# Задачи DAG вызывают python окружения проекта через PIPELINE_PYTHON.
+# Проверено: apache-airflow 3.1.8 на Python 3.13.
+apache-airflow==3.1.8

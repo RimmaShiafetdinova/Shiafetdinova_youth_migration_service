@@ -1,0 +1,8 @@
+model_version: candidate-v5
+role: candidate
+description: Упрощенная модель без признака разрыва «образование минус работа» — проще объяснять.
+model_type: logreg
+feature_set: directions_v1
+seed: 42
+params:
+  C: 1.0

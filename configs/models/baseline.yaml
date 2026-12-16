@@ -1,0 +1,8 @@
+model_version: baseline-v1
+role: baseline
+description: Логистическая регрессия на одном итоговом балле Индекса — «место в рейтинге».
+model_type: logreg
+feature_set: total_only_v1
+seed: 42
+params:
+  C: 1.0
